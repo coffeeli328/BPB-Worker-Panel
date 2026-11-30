@@ -18,17 +18,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gglee.wangwangholdings.data.HoldingsRepository
+import com.gglee.wangwangholdings.data.CompareBundle
+import com.gglee.wangwangholdings.data.Overview
 import com.gglee.wangwangholdings.ui.EntityTag
 import com.gglee.wangwangholdings.ui.LegendRow
 import com.gglee.wangwangholdings.ui.Panel
@@ -47,20 +48,16 @@ import com.gglee.wangwangholdings.util.Format
 
 @Composable
 fun OverviewScreen(
+    overview: Overview,
+    compare: CompareBundle,
+    fetchedAt: String,
+    onRefresh: () -> Unit,
     onOpenDetail: (String) -> Unit,
 ) {
-    val overview = remember { HoldingsRepository.overview() }
-    val compare = remember { HoldingsRepository.compare() }
-    val usedPct = (overview.cash.deployed / overview.cash.totalBudget * 100).toFloat()
-
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Bg, Bg, androidx.compose.ui.graphics.Color(0xFF050B14)),
-                ),
-            )
+            .background(Brush.verticalGradient(listOf(Bg, Bg, Color(0xFF050B14))))
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
@@ -72,31 +69,38 @@ fun OverviewScreen(
             color = TextPrimary,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp,
         )
         Text(
-            "国家队 · 汇金 / 证金等宽基 ETF 观察 · 数据截至 ${overview.meta.asOf}",
+            "真实行情 · $fetchedAt",
             color = Muted,
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 6.dp),
+        )
+        Text(
+            "点击刷新",
+            color = Accent,
+            fontSize = 12.sp,
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .clickable { onRefresh() },
         )
 
         Box(
             modifier = Modifier
                 .padding(top = 12.dp)
                 .fillMaxWidth()
-                .background(Gold.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+                .background(Accent.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
                 .padding(horizontal = 10.dp, vertical = 8.dp),
         ) {
-            Text("当前为演示样例数据；接入年报/季报与 ETF 净申购源后可替换。", color = Gold, fontSize = 11.sp)
+            Text("腾讯真实行情 + 年报披露持仓占比；现金筹码公开未披露。", color = Accent, fontSize = 11.sp)
         }
 
-        SectionTitle("今日增减仓", "观察层 · 亿")
+        SectionTitle("今日变动", "${overview.todayMetricLabel} · 亿")
         Panel {
             Row(modifier = Modifier.fillMaxWidth()) {
                 MetricCell("净变动", Format.signed(overview.todayNet), changeColor(overview.todayNet), Modifier.weight(1f))
-                MetricCell("增仓", Format.signed(overview.todayBuy), Up, Modifier.weight(1f))
-                MetricCell("减仓", Format.signed(overview.todaySell), Down, Modifier.weight(1f))
+                MetricCell("上涨侧", Format.signed(overview.todayBuy), Up, Modifier.weight(1f))
+                MetricCell("下跌侧", Format.signed(overview.todaySell), Down, Modifier.weight(1f))
             }
             overview.todayFlows.forEach { flow ->
                 HorizontalDivider(color = Line, modifier = Modifier.padding(top = 8.dp))
@@ -106,7 +110,6 @@ fun OverviewScreen(
                         .clickable { onOpenDetail(flow.raw.code) }
                         .padding(vertical = 10.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(flow.raw.name, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
@@ -115,7 +118,7 @@ fun OverviewScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(top = 4.dp),
                         ) {
-                            EntityTag(flow.entity.shortName, ColorFromArgb(flow.entity.colorArgb))
+                            EntityTag(flow.entity.shortName, Color(flow.entity.colorArgb))
                             Text(flow.raw.code, color = Muted, fontSize = 11.sp)
                         }
                     }
@@ -124,88 +127,44 @@ fun OverviewScreen(
                             "${Format.signed(flow.raw.todayChangeValue)}亿",
                             color = changeColor(flow.raw.todayChangeValue),
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 14.sp,
                         )
-                        Text(
-                            "${Format.signed(flow.raw.todayChangeShares)}亿份",
-                            color = Muted,
-                            fontSize = 11.sp,
-                        )
+                        Text(Format.yi(flow.raw.marketValue), color = Muted, fontSize = 11.sp)
                     }
                 }
             }
         }
 
-        SectionTitle("筹码与浮盈亏", "情景估算")
+        SectionTitle("筹码与浮盈亏")
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Panel(modifier = Modifier.weight(1f)) {
                 Text("剩余现金筹码", color = Muted, fontSize = 11.sp)
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(color = Gold, fontWeight = FontWeight.Bold, fontSize = 22.sp)) {
-                            append(Format.yi(overview.cash.remaining))
-                        }
-                    },
-                    modifier = Modifier.padding(top = 6.dp, bottom = 8.dp),
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .background(TextPrimary.copy(alpha = 0.06f), RoundedCornerShape(3.dp)),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(usedPct / 100f)
-                            .height(6.dp)
-                            .background(Brush.horizontalGradient(listOf(Accent, Gold)), RoundedCornerShape(3.dp)),
-                    )
-                }
-                Text(
-                    "已投放 ${Format.yi(overview.cash.deployed)} / 预算 ${Format.yi(overview.cash.totalBudget)}",
-                    color = Muted,
-                    fontSize = 11.sp,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
+                Text("未披露", color = Gold, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(overview.cash.note, color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
             }
             Panel(modifier = Modifier.weight(1f)) {
                 Text("持仓浮盈亏", color = Muted, fontSize = 11.sp)
                 Text(
-                    buildAnnotatedString {
-                        withStyle(
-                            SpanStyle(
-                                color = changeColor(overview.totalPnl),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 22.sp,
-                            ),
-                        ) { append(Format.signed(overview.totalPnl)) }
-                        withStyle(
-                            SpanStyle(color = changeColor(overview.totalPnl).copy(alpha = 0.8f), fontSize = 12.sp),
-                        ) { append(" 亿") }
-                    },
+                    "${Format.signed(overview.totalPnl)}亿",
+                    color = changeColor(overview.totalPnl),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
                     modifier = Modifier.padding(top = 6.dp),
                 )
-                Text(
-                    Format.pct(overview.totalPnlPct),
-                    color = changeColor(overview.totalPnl),
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 6.dp),
-                )
+                Text(Format.pct(overview.totalPnlPct), color = changeColor(overview.totalPnl), fontWeight = FontWeight.SemiBold)
                 Text(
                     "总市值 ${Format.yi(overview.totalMv)} · ${overview.holdingCount} 只",
                     color = Muted,
                     fontSize = 11.sp,
+                    modifier = Modifier.padding(top = 6.dp),
                 )
             }
         }
 
-        SectionTitle("份额 vs 指数", "归一化=100")
+        SectionTitle("份额市值 vs 指数", "归一化=100")
         Panel {
             LegendRow(compare.legend)
             Spacer(modifier = Modifier.height(8.dp))
             TrendChart(series = compare.series, legend = compare.legend, take = 60, heightDp = 180)
-            Text("国家队为宽基持仓份额合计走势", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
         }
 
         SectionTitle("按跟踪指数")
@@ -251,12 +210,9 @@ fun OverviewScreen(
 }
 
 @Composable
-private fun MetricCell(label: String, value: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+private fun MetricCell(label: String, value: String, color: Color, modifier: Modifier) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(label, color = Muted, fontSize = 11.sp)
         Text(value, color = color, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
     }
 }
-
-@Composable
-private fun ColorFromArgb(argb: Long) = androidx.compose.ui.graphics.Color(argb)

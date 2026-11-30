@@ -56,5 +56,5 @@
     </view>
   </block>
 
-  <view class="empty" wx:if="{{!list.length}}">该主体暂无演示持仓数据</view>
+  <view class="empty" wx:if="{{!list.length}}">该主体暂无持仓数据</view>
 </view>

@@ -1,0 +1,22 @@
+{
+  "disclosureAsOf": "2025-12-31",
+  "disclosureNote": "持仓占比来自基金年报「前十大持有人」公开披露；市值=占比×ETF当前总市值（腾讯行情），随行情实时变化。今日变动为相对昨收的持仓市值波动。剩余现金公开渠道未披露。",
+  "entities": {
+    "huijin": { "name": "中央汇金", "short": "汇金", "color": "#3ECFBF" },
+    "huijin_am": { "name": "汇金资管", "short": "汇金资管", "color": "#5BD6C8" }
+  },
+  "holdings": [
+    { "code": "510300", "market": "sh", "name": "华泰柏瑞沪深300ETF", "index": "沪深300", "entity": "huijin", "pctOfFund": 82.76, "costPerShare": 4.25 },
+    { "code": "510310", "market": "sh", "name": "易方达沪深300ETF", "index": "沪深300", "entity": "huijin", "pctOfFund": 84.88, "costPerShare": 4.13 },
+    { "code": "510330", "market": "sh", "name": "华夏沪深300ETF", "index": "沪深300", "entity": "huijin_am", "pctOfFund": 88.62, "costPerShare": 4.40 },
+    { "code": "159919", "market": "sz", "name": "嘉实沪深300ETF", "index": "沪深300", "entity": "huijin_am", "pctOfFund": 86.97, "costPerShare": 4.82 },
+    { "code": "510050", "market": "sh", "name": "华夏上证50ETF", "index": "上证50", "entity": "huijin", "pctOfFund": 86.05, "costPerShare": 2.85 },
+    { "code": "510500", "market": "sh", "name": "南方中证500ETF", "index": "中证500", "entity": "huijin_am", "pctOfFund": 74.58, "costPerShare": 6.20 },
+    { "code": "512100", "market": "sh", "name": "南方中证1000ETF", "index": "中证1000", "entity": "huijin_am", "pctOfFund": 74.10, "costPerShare": 2.35 },
+    { "code": "159915", "market": "sz", "name": "易方达创业板ETF", "index": "创业板指", "entity": "huijin_am", "pctOfFund": 34.20, "costPerShare": 1.85 },
+    { "code": "588080", "market": "sh", "name": "易方达科创50ETF", "index": "科创50", "entity": "huijin_am", "pctOfFund": 30.10, "costPerShare": 0.98 },
+    { "code": "510180", "market": "sh", "name": "华安上证180ETF", "index": "上证180", "entity": "huijin", "pctOfFund": 89.00, "costPerShare": 3.55 },
+    { "code": "159845", "market": "sz", "name": "华夏中证1000ETF", "index": "中证1000", "entity": "huijin_am", "pctOfFund": 84.00, "costPerShare": 2.45 },
+    { "code": "560010", "market": "sh", "name": "广发中证1000ETF", "index": "中证1000", "entity": "huijin_am", "pctOfFund": 87.00, "costPerShare": 2.40 }
+  ]
+}

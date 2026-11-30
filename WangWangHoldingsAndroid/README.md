@@ -1,29 +1,27 @@
 # 汪汪队持仓跟踪 — Android
 
-Kotlin + Jetpack Compose，与微信小程序 `WangWangHoldings/` 功能对齐的侧载 App。
+Kotlin + Jetpack Compose，与微信小程序 `WangWangHoldings/` 功能对齐。**默认真实行情**（腾讯财经 + 年报披露持仓占比），启动即拉取，无需本机 API。
 
-- **总览**：今日增减仓、剩余现金筹码、浮盈亏、指数结构
+- **总览**：今日市值波动、剩余现金（未披露）、浮盈亏、指数结构
 - **持仓**：按汇金系 / 证金 / 国新 / 诚通筛选，下钻详情
-- **对比**：国家队份额 vs 创业板指 / 沪深300（归一化）
-- **演示数据**：结构贴近公开年报披露的汇金宽基 ETF 持仓；日频为观察层估算
+- **对比**：占比加权市值 vs 创业板指 / 沪深300（归一化）
 
 ## 直接安装 APK（侧载）
 
-预构建 APK（debug 签名，可安装；**v1.0.0**）：
+预构建 APK（debug 签名，可安装；**v1.1.0 真实行情**）：
 
-- **一键下载（推荐）**：https://github.com/coffeeli328/BPB-Worker-Panel/releases/download/wangwang-holdings-v1.0.0/WangWangHoldings.apk
-- 发布页：https://github.com/coffeeli328/BPB-Worker-Panel/releases/tag/wangwang-holdings-v1.0.0
+- **一键下载（推荐）**：https://github.com/coffeeli328/BPB-Worker-Panel/releases/download/wangwang-holdings-v1.1.0/WangWangHoldings.apk
+- 发布页：https://github.com/coffeeli328/BPB-Worker-Panel/releases/tag/wangwang-holdings-v1.1.0
 - Agent Store：`/cursor/stores/bc-dd965aeb-e33e-4cf7-bd3e-fcd505cec394/media/WangWangHoldings.apk`
 - 本目录：`dist/WangWangHoldings.apk`（构建后生成）
 
 ### 安装步骤
 
-1. 用手机浏览器打开上面的「一键下载」链接，或把 `WangWangHoldings.apk` 传到手机（文件管理 / 网盘 / USB）
-2. 系统设置 → 安全 → 允许「安装未知应用」/ 对应文件管理器的安装权限
-3. 打开 APK → 安装 → 打开「汪汪队持仓跟踪」
-4. 若提示「未知来源」被拦截，在弹窗中允许该来源后重试
+1. 用手机浏览器打开上面的「一键下载」链接，或把 `WangWangHoldings.apk` 传到手机
+2. 系统设置 → 安全 → 允许「安装未知应用」
+3. 打开 APK → 安装 → 打开「汪汪队持仓跟踪」（需联网）
 
-不需要 Google Play。包名：`com.gglee.wangwangholdings`。卸载后重新安装即可升级。
+不需要 Google Play。包名：`com.gglee.wangwangholdings`。
 
 ## 自行构建
 
@@ -31,9 +29,7 @@ Kotlin + Jetpack Compose，与微信小程序 `WangWangHoldings/` 功能对齐�
 
 ```bash
 cd WangWangHoldingsAndroid
-# 复制 local.properties.example → local.properties，填 sdk.dir
 ./gradlew assembleDebug
-# 输出：app/build/outputs/apk/debug/app-debug.apk
 cp app/build/outputs/apk/debug/app-debug.apk dist/WangWangHoldings.apk
 ```
 
@@ -43,17 +39,17 @@ cp app/build/outputs/apk/debug/app-debug.apk dist/WangWangHoldings.apk
 ./gradlew :app:testDebugUnitTest
 ```
 
-## 与小程序的关系
+## 数据口径
 
-| 能力 | 小程序 `WangWangHoldings/` | 本 Android App |
-|------|---------------------------|----------------|
-| 今日增减仓 / 现金 / 浮盈亏 | ✅ | ✅ |
-| 持仓筛选与详情 | ✅ | ✅ |
-| 份额 vs 指数对比 | ✅ | ✅ |
-| 浏览器 preview | ✅ `preview/` | — |
+| 项 | 说明 |
+|----|------|
+| 持仓市值 | 年报「前十大持有人」占比 × ETF 当前总市值（腾讯） |
+| 今日变动 | 相对昨收的持仓市值波动 |
+| 现金 | 公开渠道未披露 → 界面显示「未披露」 |
+| 对比曲线 | 占比加权收盘价归一化 vs 指数（新浪 K 线） |
 
-数据模型一致，可替换 `HoldingsRepository` 接入真实源。
+配置：`app/src/main/assets/holdings_config.json`（与小程序 API 同源）。
 
 ## 免责声明
 
-研究与产品演示，不构成投资建议。日频「增减仓」为估算观察，不代表官方披露交易明细。
+研究工具，不构成投资建议。日频「增减仓」为市值波动观察，不代表官方披露交易明细。

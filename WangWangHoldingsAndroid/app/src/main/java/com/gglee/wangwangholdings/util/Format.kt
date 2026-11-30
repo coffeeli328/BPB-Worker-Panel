@@ -6,6 +6,7 @@ import kotlin.math.abs
 object Format {
     /** 自带单位（亿 / 万亿），调用处勿再拼「亿」 */
     fun yi(n: Double, digits: Int = 2): String {
+        if (n.isNaN()) return "未披露"
         val abs = abs(n)
         val sign = if (n < 0) "-" else ""
         return if (abs >= 10000) {
