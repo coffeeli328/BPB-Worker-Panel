@@ -22,9 +22,13 @@ WangWangHoldings/
 └── preview/                      # 浏览器预览（同款 UI）
 ```
 
-## Android App
+## Android App（直接安装）
 
-同功能 Android 版见仓库目录 [`WangWangHoldingsAndroid/`](../WangWangHoldingsAndroid/)（Kotlin + Jetpack Compose）。侧载 APK：构建后位于 `WangWangHoldingsAndroid/dist/WangWangHoldings.apk`。
+同功能 Android 版：[`WangWangHoldingsAndroid/`](../WangWangHoldingsAndroid/)
+
+- **APK 一键下载**：https://github.com/coffeeli328/BPB-Worker-Panel/releases/download/wangwang-holdings-v1.0.0/WangWangHoldings.apk
+- Agent Store：`/cursor/stores/bc-dd965aeb-e33e-4cf7-bd3e-fcd505cec394/media/WangWangHoldings.apk`
+- 本机路径：`WangWangHoldingsAndroid/dist/WangWangHoldings.apk`
 
 ## 在微信开发者工具中打开
 

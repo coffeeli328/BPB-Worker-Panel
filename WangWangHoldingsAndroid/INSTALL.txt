@@ -1,0 +1,9 @@
+汪汪队持仓跟踪 — Android 安装
+
+一键下载 APK：
+https://github.com/coffeeli328/BPB-Worker-Panel/releases/download/wangwang-holdings-v1.0.0/WangWangHoldings.apk
+
+发布页：
+https://github.com/coffeeli328/BPB-Worker-Panel/releases/tag/wangwang-holdings-v1.0.0
+
+手机打开链接 → 下载 → 允许未知来源 → 安装 → 打开「汪汪队持仓跟踪」

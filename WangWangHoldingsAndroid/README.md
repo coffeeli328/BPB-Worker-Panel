@@ -9,18 +9,21 @@ Kotlin + Jetpack Compose，与微信小程序 `WangWangHoldings/` 功能对齐�
 
 ## 直接安装 APK（侧载）
 
-```bash
-cd WangWangHoldingsAndroid
-./gradlew assembleDebug
-# 输出：app/build/outputs/apk/debug/app-debug.apk
-# 也可复制到：dist/WangWangHoldings.apk
-```
+预构建 APK（debug 签名，可安装；**v1.0.0**）：
 
-1. 把 APK 传到手机  
-2. 允许「安装未知应用」  
-3. 安装并打开「汪汪队持仓跟踪」
+- **一键下载（推荐）**：https://github.com/coffeeli328/BPB-Worker-Panel/releases/download/wangwang-holdings-v1.0.0/WangWangHoldings.apk
+- 发布页：https://github.com/coffeeli328/BPB-Worker-Panel/releases/tag/wangwang-holdings-v1.0.0
+- Agent Store：`/cursor/stores/bc-dd965aeb-e33e-4cf7-bd3e-fcd505cec394/media/WangWangHoldings.apk`
+- 本目录：`dist/WangWangHoldings.apk`（构建后生成）
 
-不需要 Google Play。包名：`com.gglee.wangwangholdings`
+### 安装步骤
+
+1. 用手机浏览器打开上面的「一键下载」链接，或把 `WangWangHoldings.apk` 传到手机（文件管理 / 网盘 / USB）
+2. 系统设置 → 安全 → 允许「安装未知应用」/ 对应文件管理器的安装权限
+3. 打开 APK → 安装 → 打开「汪汪队持仓跟踪」
+4. 若提示「未知来源」被拦截，在弹窗中允许该来源后重试
+
+不需要 Google Play。包名：`com.gglee.wangwangholdings`。卸载后重新安装即可升级。
 
 ## 自行构建
 
@@ -28,9 +31,15 @@ cd WangWangHoldingsAndroid
 
 ```bash
 cd WangWangHoldingsAndroid
-# local.properties 示例：
-# sdk.dir=/path/to/Android/sdk
+# 复制 local.properties.example → local.properties，填 sdk.dir
 ./gradlew assembleDebug
+# 输出：app/build/outputs/apk/debug/app-debug.apk
+cp app/build/outputs/apk/debug/app-debug.apk dist/WangWangHoldings.apk
+```
+
+单元测试：
+
+```bash
 ./gradlew :app:testDebugUnitTest
 ```
 
