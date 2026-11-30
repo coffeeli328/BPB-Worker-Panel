@@ -39,7 +39,7 @@ fun TrendChart(
             .height(heightDp.dp),
     ) {
         val padL = 36.dp.toPx()
-        val padR = 8.dp.toPx()
+        val padR = 18.dp.toPx()
         val padT = 12.dp.toPx()
         val padB = 24.dp.toPx()
         val plotW = size.width - padL - padR

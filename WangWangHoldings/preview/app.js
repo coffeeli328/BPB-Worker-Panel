@@ -69,8 +69,9 @@
     if (n == null || Number.isNaN(n)) return '--'
     const abs = Math.abs(n)
     const sign = n < 0 ? '-' : ''
+    // 自带单位，避免模板再拼「亿」导致「1.39万亿 亿」
     if (abs >= 10000) return `${sign}${(abs / 10000).toFixed(2)}万亿`
-    return `${sign}${abs.toFixed(d)}`
+    return `${sign}${abs.toFixed(d)}亿`
   }
   const signed = (n, d = 2) => {
     if (n == null || Number.isNaN(n)) return '--'
@@ -108,7 +109,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, cssW, cssH)
 
-    const pad = { t: 12, r: 8, b: 22, l: 32 }
+    const pad = { t: 12, r: 18, b: 22, l: 32 }
     const sliced = {}
     legend.forEach((l) => {
       const full = seriesMap[l.key] || []
@@ -201,15 +202,15 @@
       <div class="stats-row">
         <div class="panel stat">
           <div class="label">剩余现金筹码</div>
-          <div class="value num gold">${yi(CASH.remaining)}<span class="unit">亿</span></div>
+          <div class="value num gold">${yi(CASH.remaining)}</div>
           <div class="bar"><i style="width:${((CASH.deployed / CASH.totalBudget) * 100).toFixed(1)}%"></i></div>
-          <div class="sub">已投放 ${yi(CASH.deployed)} / 预算 ${yi(CASH.totalBudget)} 亿</div>
+          <div class="sub">已投放 ${yi(CASH.deployed)} / 预算 ${yi(CASH.totalBudget)}</div>
         </div>
         <div class="panel stat">
           <div class="label">持仓浮盈亏</div>
           <div class="value num ${cls(totalPnl)}">${signed(totalPnl)}<span class="unit">亿</span></div>
           <div class="sub num ${cls(totalPnl)}" style="font-size:14px;font-weight:600;margin-bottom:6px">${pct((totalPnl / totalCost) * 100)}</div>
-          <div class="sub">总市值 ${yi(totalMV)} 亿 · ${HOLDINGS.length} 只</div>
+          <div class="sub">总市值 ${yi(totalMV)} · ${HOLDINGS.length} 只</div>
         </div>
       </div>
 
@@ -227,7 +228,7 @@
             return `<div class="idx-row">
               <div>${x.index}</div>
               <div class="idx-bar"><i style="width:${w}%"></i></div>
-              <div class="idx-nums"><div class="num">${yi(x.mv)}亿</div><div class="num ${cls(x.today)}">${signed(x.today)}</div></div>
+              <div class="idx-nums"><div class="num">${yi(x.mv)}</div><div class="num ${cls(x.today)}">${signed(x.today)}</div></div>
             </div>`
           })
           .join('')}
@@ -253,7 +254,7 @@
         <button class="chip ${state.filter === 'guoxin' ? 'on' : ''}" data-f="guoxin">国新</button>
         <button class="chip ${state.filter === 'chengtong' ? 'on' : ''}" data-f="chengtong">诚通</button>
       </div>
-      <div class="muted" style="font-size:12px;margin-bottom:10px">共 ${list.length} 只 · 市值合计 ${yi(sum)} 亿</div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px">共 ${list.length} 只 · 市值合计 ${yi(sum)}</div>
       ${
         list.length
           ? list
@@ -267,7 +268,7 @@
                   <div class="hold-meta"><span class="tag" style="color:${e.color};background:${e.color}22">${e.short}</span><span>${h.code}</span><span>${h.index}</span></div>
                 </div>
                 <div>
-                  <div class="hold-mv num">${yi(h.marketValue)}亿</div>
+                  <div class="hold-mv num">${yi(h.marketValue)}</div>
                   <div class="hold-pnl num ${cls(pnl)}">${signed(pnl)} · ${pct((pnl / h.costBasis) * 100)}</div>
                 </div>
               </div>

@@ -62,7 +62,7 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
         }
 
         Text(
-            "共 ${list.size} 只 · 市值合计 ${Format.yi(total)} 亿",
+            "共 ${list.size} 只 · 市值合计 ${Format.yi(total)}",
             color = Muted,
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 12.dp, bottom = 10.dp),
@@ -102,7 +102,7 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
                             }
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("${Format.yi(item.raw.marketValue)}亿", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text(Format.yi(item.raw.marketValue), color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                             Text(
                                 "${Format.signed(item.pnl)} · ${Format.pct(item.pnlPct)}",
                                 color = changeColor(item.pnl),

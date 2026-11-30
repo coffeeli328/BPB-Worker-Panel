@@ -7,8 +7,9 @@ function formatYi(n, digits) {
   if (n == null || Number.isNaN(n)) return '--'
   const abs = Math.abs(n)
   const sign = n < 0 ? '-' : ''
+  // 自带单位，避免模板再拼「亿」导致「1.39万亿 亿」
   if (abs >= 10000) return `${sign}${(abs / 10000).toFixed(2)}万亿`
-  return `${sign}${abs.toFixed(d)}`
+  return `${sign}${abs.toFixed(d)}亿`
 }
 
 function formatSignedYi(n, digits) {

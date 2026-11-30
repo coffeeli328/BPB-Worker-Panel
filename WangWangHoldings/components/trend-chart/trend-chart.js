@@ -50,7 +50,7 @@ Component({
 
           ctx.clearRect(0, 0, w, h)
 
-          const pad = { t: 16, r: 12, b: 28, l: 36 }
+          const pad = { t: 16, r: 20, b: 28, l: 36 }
           const keys = legend.map((l) => l.key)
           let min = Infinity
           let max = -Infinity

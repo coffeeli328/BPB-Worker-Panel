@@ -53,17 +53,17 @@
     <view class="stats-row">
       <view class="panel stat-card cash-card">
         <view class="label">剩余现金筹码</view>
-        <view class="value num gold">{{cash.remainingText}}<text class="unit">亿</text></view>
+        <view class="value num gold">{{cash.remainingText}}</view>
         <view class="bar">
           <view class="bar-fill" style="width: {{cash.usedPct}}%;"></view>
         </view>
-        <view class="muted">已投放 {{cash.deployedText}} / 预算 {{cash.totalBudgetText}} 亿</view>
+        <view class="muted">已投放 {{cash.deployedText}} / 预算 {{cash.totalBudgetText}}</view>
       </view>
       <view class="panel stat-card">
         <view class="label">持仓浮盈亏</view>
         <view class="value num {{summary.totalPnlClass}}">{{summary.totalPnlText}}<text class="unit">亿</text></view>
         <view class="pnl-pct num {{summary.totalPnlClass}}">{{summary.totalPnlPctText}}</view>
-        <view class="muted">总市值 {{summary.totalMVText}} 亿 · {{summary.holdingCount}} 只</view>
+        <view class="muted">总市值 {{summary.totalMVText}} · {{summary.holdingCount}} 只</view>
       </view>
     </view>
   </view>
@@ -99,7 +99,7 @@
             <view class="idx-bar" style="width: {{item.weight}}%;"></view>
           </view>
           <view class="idx-nums">
-            <text class="num">{{item.mvText}}亿</text>
+            <text class="num">{{item.mvText}}</text>
             <text class="num {{item.todayClass}}">{{item.todayText}}</text>
           </view>
         </view>

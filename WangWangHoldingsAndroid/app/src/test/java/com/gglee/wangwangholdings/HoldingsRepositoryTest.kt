@@ -1,11 +1,20 @@
 package com.gglee.wangwangholdings
 
 import com.gglee.wangwangholdings.data.HoldingsRepository
+import com.gglee.wangwangholdings.util.Format
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HoldingsRepositoryTest {
+    @Test
+    fun formatYi_includesUnitWithoutDoubleYi() {
+        assertTrue(Format.yi(315.5).endsWith("亿"))
+        assertTrue(Format.yi(13912.2).endsWith("万亿"))
+        assertFalse(Format.yi(13912.2).contains("万亿亿"))
+    }
+
     @Test
     fun overview_hasPositiveMarketValueAndFlows() {
         val ov = HoldingsRepository.overview()

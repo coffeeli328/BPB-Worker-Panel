@@ -97,7 +97,7 @@ fun DetailScreen(code: String, onBack: () -> Unit) {
                     Column(modifier = Modifier.weight(1.2f)) {
                         Text("持仓市值", color = Muted, fontSize = 11.sp)
                         Text(
-                            "${Format.yi(holding.raw.marketValue)}亿",
+                            Format.yi(holding.raw.marketValue),
                             color = TextPrimary,
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
@@ -150,7 +150,7 @@ fun DetailScreen(code: String, onBack: () -> Unit) {
             Panel {
                 SnapRow("持有份额", "${String.format("%.2f", holding.raw.shares)}亿份")
                 HorizontalDivider(color = Line)
-                SnapRow("估算成本", "${Format.yi(holding.raw.costBasis)}亿")
+                SnapRow("估算成本", Format.yi(holding.raw.costBasis))
                 HorizontalDivider(color = Line)
                 SnapRow("所属主体", holding.entity.name)
                 HorizontalDivider(color = Line)

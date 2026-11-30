@@ -145,7 +145,6 @@ fun OverviewScreen(
                         withStyle(SpanStyle(color = Gold, fontWeight = FontWeight.Bold, fontSize = 22.sp)) {
                             append(Format.yi(overview.cash.remaining))
                         }
-                        withStyle(SpanStyle(color = Gold.copy(alpha = 0.8f), fontSize = 12.sp)) { append(" 亿") }
                     },
                     modifier = Modifier.padding(top = 6.dp, bottom = 8.dp),
                 )
@@ -163,7 +162,7 @@ fun OverviewScreen(
                     )
                 }
                 Text(
-                    "已投放 ${Format.yi(overview.cash.deployed)} / 预算 ${Format.yi(overview.cash.totalBudget)} 亿",
+                    "已投放 ${Format.yi(overview.cash.deployed)} / 预算 ${Format.yi(overview.cash.totalBudget)}",
                     color = Muted,
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 8.dp),
@@ -194,7 +193,7 @@ fun OverviewScreen(
                     modifier = Modifier.padding(top = 4.dp, bottom = 6.dp),
                 )
                 Text(
-                    "总市值 ${Format.yi(overview.totalMv)} 亿 · ${overview.holdingCount} 只",
+                    "总市值 ${Format.yi(overview.totalMv)} · ${overview.holdingCount} 只",
                     color = Muted,
                     fontSize = 11.sp,
                 )
@@ -234,7 +233,7 @@ fun OverviewScreen(
                         )
                     }
                     Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(88.dp)) {
-                        Text("${Format.yi(bucket.mv)}亿", color = TextPrimary, fontSize = 12.sp)
+                        Text(Format.yi(bucket.mv), color = TextPrimary, fontSize = 12.sp)
                         Text(Format.signed(bucket.today), color = changeColor(bucket.today), fontSize = 12.sp)
                     }
                 }

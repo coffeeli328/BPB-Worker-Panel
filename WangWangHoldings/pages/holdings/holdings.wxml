@@ -20,7 +20,7 @@
     >{{item.short}}</view>
   </view>
 
-  <view class="count muted">共 {{list.length}} 只 · 市值合计 {{totalMvText}} 亿</view>
+  <view class="count muted">共 {{list.length}} 只 · 市值合计 {{totalMvText}}</view>
 
   <block wx:for="{{list}}" wx:key="code">
     <view class="panel hold-card" bindtap="goDetail" data-code="{{item.code}}">
@@ -34,7 +34,7 @@
           </view>
         </view>
         <view class="right">
-          <view class="mv num">{{item.mvText}}亿</view>
+          <view class="mv num">{{item.mvText}}</view>
           <view class="pnl num {{item.pnlClass}}">{{item.pnlText}} · {{item.pnlPctText}}</view>
         </view>
       </view>

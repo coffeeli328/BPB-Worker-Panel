@@ -11,7 +11,7 @@
   <view class="panel hero-stats">
     <view class="big">
       <view class="label">持仓市值</view>
-      <view class="val num">{{holding.mvText}}<text class="unit">亿</text></view>
+      <view class="val num">{{holding.mvText}}</view>
     </view>
     <view class="side">
       <view class="s">
@@ -54,7 +54,7 @@
     <view class="section-title">持仓快照</view>
     <view class="panel snap">
       <view class="row"><text>持有份额</text><text class="num">{{holding.sharesText}}</text></view>
-      <view class="row"><text>估算成本</text><text class="num">{{holding.costText}}亿</text></view>
+      <view class="row"><text>估算成本</text><text class="num">{{holding.costText}}</text></view>
       <view class="row"><text>所属主体</text><text>{{holding.entityName}}</text></view>
       <view class="row"><text>数据口径</text><text class="muted small">年报具名 + 日频观察</text></view>
     </view>
