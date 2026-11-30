@@ -22,6 +22,10 @@ WangWangHoldings/
 └── preview/                      # 浏览器预览（同款 UI）
 ```
 
+## Android App
+
+同功能 Android 版见仓库目录 [`WangWangHoldingsAndroid/`](../WangWangHoldingsAndroid/)（Kotlin + Jetpack Compose）。侧载 APK：构建后位于 `WangWangHoldingsAndroid/dist/WangWangHoldings.apk`。
+
 ## 在微信开发者工具中打开
 
 1. 安装 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)

@@ -12,4 +12,10 @@
 !QimenDunjiaAndroid/**
 !WangWangHoldings/
 !WangWangHoldings/**
+!WangWangHoldingsAndroid/
+!WangWangHoldingsAndroid/**
+WangWangHoldingsAndroid/local.properties
+WangWangHoldingsAndroid/**/build/
+WangWangHoldingsAndroid/.gradle/
+WangWangHoldingsAndroid/dist/*.apk
 !/.gitignore
