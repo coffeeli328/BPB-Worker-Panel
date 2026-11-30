@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gglee.wangwangholdings.data.HoldingsRepository
+import com.gglee.wangwangholdings.data.EnrichedHolding
 import com.gglee.wangwangholdings.ui.EntityTag
 import com.gglee.wangwangholdings.ui.FilterChip
 import com.gglee.wangwangholdings.ui.Panel
@@ -36,9 +36,18 @@ import com.gglee.wangwangholdings.ui.theme.changeColor
 import com.gglee.wangwangholdings.util.Format
 
 @Composable
-fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
+fun HoldingsScreen(
+    holdings: List<EnrichedHolding>,
+    onOpenDetail: (String) -> Unit,
+) {
     var filter by remember { mutableStateOf("all") }
-    val list = remember(filter) { HoldingsRepository.holdings(filter) }
+    val list = remember(filter, holdings) {
+        when (filter) {
+            "all" -> holdings
+            "huijin_group" -> holdings.filter { it.raw.entityId == "huijin" || it.raw.entityId == "huijin_am" }
+            else -> holdings.filter { it.raw.entityId == filter }
+        }
+    }
     val total = list.sumOf { it.raw.marketValue }
 
     Column(
@@ -57,8 +66,6 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
             FilterChip("全部", filter == "all") { filter = "all" }
             FilterChip("汇金系", filter == "huijin_group") { filter = "huijin_group" }
             FilterChip("证金", filter == "csfc") { filter = "csfc" }
-            FilterChip("国新", filter == "guoxin") { filter = "guoxin" }
-            FilterChip("诚通", filter == "chengtong") { filter = "chengtong" }
         }
 
         Text(
@@ -69,15 +76,7 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
         )
 
         if (list.isEmpty()) {
-            Panel {
-                Text(
-                    "该主体暂无演示持仓数据",
-                    color = Muted,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 28.dp),
-                )
-            }
+            Panel { Text("该主体暂无年报可映射持仓", color = Muted, modifier = Modifier.padding(vertical = 28.dp)) }
         } else {
             list.forEach { item ->
                 Panel(
@@ -85,10 +84,7 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
                         .padding(bottom = 10.dp)
                         .clickable { onOpenDetail(item.raw.code) },
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(item.raw.name, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1)
                             Row(
@@ -107,7 +103,6 @@ fun HoldingsScreen(onOpenDetail: (String) -> Unit) {
                                 "${Format.signed(item.pnl)} · ${Format.pct(item.pnlPct)}",
                                 color = changeColor(item.pnl),
                                 fontSize = 12.sp,
-                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
                     }

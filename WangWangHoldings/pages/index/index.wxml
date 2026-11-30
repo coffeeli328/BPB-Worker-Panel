@@ -1,14 +1,14 @@
 <view class="page">
   <view class="hero">
     <view class="brand">汪汪队<text class="accent">持仓跟踪</text></view>
-    <view class="sub">国家队 · 汇金 / 证金等宽基 ETF 观察 · 数据截至 {{meta.asOf}}</view>
+    <view class="sub">{{live ? '真实行情' : '演示'}} · 汇金系宽基 ETF · {{meta.asOf}} · {{fetchedAt}}</view>
   </view>
 
   <!-- 今日增减仓 -->
   <view class="section">
     <view class="section-title">
-      <text>今日增减仓</text>
-      <text class="hint">观察层 · 亿</text>
+      <text>今日变动</text>
+      <text class="hint">{{summary.todayMetricLabel}} · 亿</text>
     </view>
     <view class="panel today-panel">
       <view class="today-grid">
@@ -54,10 +54,7 @@
       <view class="panel stat-card cash-card">
         <view class="label">剩余现金筹码</view>
         <view class="value num gold">{{cash.remainingText}}</view>
-        <view class="bar">
-          <view class="bar-fill" style="width: {{cash.usedPct}}%;"></view>
-        </view>
-        <view class="muted">已投放 {{cash.deployedText}} / 预算 {{cash.totalBudgetText}}</view>
+        <view class="muted" style="margin-top: 12rpx;">{{cash.note}}</view>
       </view>
       <view class="panel stat-card">
         <view class="label">持仓浮盈亏</view>

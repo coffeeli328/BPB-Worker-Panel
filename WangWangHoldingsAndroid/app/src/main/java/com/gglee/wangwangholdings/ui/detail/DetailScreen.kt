@@ -28,29 +28,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gglee.wangwangholdings.data.HoldingsRepository
-import com.gglee.wangwangholdings.data.LegendItem
-import com.gglee.wangwangholdings.data.SeriesPoint
+import com.gglee.wangwangholdings.data.Overview
 import com.gglee.wangwangholdings.ui.EntityTag
 import com.gglee.wangwangholdings.ui.Panel
 import com.gglee.wangwangholdings.ui.SectionTitle
-import com.gglee.wangwangholdings.ui.TrendChart
 import com.gglee.wangwangholdings.ui.theme.Bg
 import com.gglee.wangwangholdings.ui.theme.Line
 import com.gglee.wangwangholdings.ui.theme.Muted
 import com.gglee.wangwangholdings.ui.theme.TextPrimary
 import com.gglee.wangwangholdings.ui.theme.changeColor
 import com.gglee.wangwangholdings.util.Format
-import kotlin.random.Random
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailScreen(code: String, onBack: () -> Unit) {
-    val holding = remember(code) { HoldingsRepository.detail(code) }
-    val shareSeries = remember(code, holding) {
-        if (holding == null) emptyList()
-        else buildShareSeries(holding.raw.shares, holding.raw.todayChangeShares)
-    }
+fun DetailScreen(
+    code: String,
+    overview: Overview,
+    onBack: () -> Unit,
+) {
+    val holding = remember(code, overview) { overview.holdings.find { it.raw.code == code } }
 
     Column(
         modifier = Modifier
@@ -82,10 +78,7 @@ fun DetailScreen(code: String, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp, vertical = 8.dp),
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 EntityTag(holding.entity.shortName, Color(holding.entity.colorArgb))
                 Text(holding.raw.code, color = Muted, fontSize = 12.sp)
                 Text("跟踪 ${holding.raw.index}", color = Muted, fontSize = 12.sp)
@@ -107,43 +100,23 @@ fun DetailScreen(code: String, onBack: () -> Unit) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column {
                             Text("浮盈亏", color = Muted, fontSize = 11.sp)
-                            Text(
-                                "${Format.signed(holding.pnl)}亿",
-                                color = changeColor(holding.pnl),
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 16.sp,
-                            )
+                            Text("${Format.signed(holding.pnl)}亿", color = changeColor(holding.pnl), fontWeight = FontWeight.SemiBold)
                         }
                         Column {
                             Text("收益率", color = Muted, fontSize = 11.sp)
-                            Text(
-                                Format.pct(holding.pnlPct),
-                                color = changeColor(holding.pnl),
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 16.sp,
-                            )
+                            Text(Format.pct(holding.pnlPct), color = changeColor(holding.pnl), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
             }
 
-            SectionTitle("今日变动")
+            SectionTitle("今日变动（相对昨收）")
             Panel {
                 Row(modifier = Modifier.fillMaxWidth()) {
-                    Cell("份额", "${Format.signed(holding.raw.todayChangeShares)}亿份", changeColor(holding.raw.todayChangeValue), Modifier.weight(1f))
-                    Cell("金额", "${Format.signed(holding.raw.todayChangeValue)}亿", changeColor(holding.raw.todayChangeValue), Modifier.weight(1f))
+                    Cell("市值", "${Format.signed(holding.raw.todayChangeValue)}亿", changeColor(holding.raw.todayChangeValue), Modifier.weight(1f))
                     Cell("占基金", "${holding.raw.pctOfFund}%", TextPrimary, Modifier.weight(1f))
+                    Cell("份额", "${String.format("%.2f", holding.raw.shares)}亿份", TextPrimary, Modifier.weight(1f))
                 }
-            }
-
-            SectionTitle("份额走势")
-            Panel {
-                TrendChart(
-                    series = mapOf("shares" to shareSeries),
-                    legend = listOf(LegendItem("shares", "持仓份额(亿份)", 0xFF3ECFBF)),
-                    take = 0,
-                    heightDp = 200,
-                )
             }
 
             SectionTitle("持仓快照")
@@ -154,7 +127,7 @@ fun DetailScreen(code: String, onBack: () -> Unit) {
                 HorizontalDivider(color = Line)
                 SnapRow("所属主体", holding.entity.name)
                 HorizontalDivider(color = Line)
-                SnapRow("数据口径", "年报具名 + 日频观察")
+                SnapRow("数据口径", "年报占比 × 实时总市值")
             }
             Spacer(modifier = Modifier.height(24.dp))
         }
@@ -179,14 +152,5 @@ private fun SnapRow(label: String, value: String) {
     ) {
         Text(label, color = Muted, fontSize = 13.sp)
         Text(value, color = TextPrimary, fontSize = 13.sp)
-    }
-}
-
-private fun buildShareSeries(shares: Double, todayDelta: Double): List<SeriesPoint> {
-    val rnd = Random(shares.toBits())
-    var s = shares - todayDelta * 20
-    return (0 until 60).map { i ->
-        s += (rnd.nextDouble() - 0.4) * 0.08 + if (i > 50) todayDelta / 10 else 0.0
-        SeriesPoint("$i", String.format("%.2f", s.coerceAtLeast(0.0)).toDouble())
     }
 }

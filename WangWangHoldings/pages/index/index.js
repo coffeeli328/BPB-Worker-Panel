@@ -2,6 +2,8 @@ const api = require('../../utils/api')
 
 Page({
   data: {
+    live: false,
+    fetchedAt: '',
     meta: {},
     summary: {},
     cash: {},
@@ -21,6 +23,8 @@ Page({
     return Promise.all([api.fetchOverview(), api.fetchCompare()])
       .then(([ov, cmp]) => {
         this.setData({
+          live: !!ov.live,
+          fetchedAt: ov.fetchedAtText || '',
           meta: ov.meta,
           summary: ov.summary,
           cash: ov.cash,
@@ -32,6 +36,10 @@ Page({
         try {
           wx.setStorageSync('ww_last_refresh', Date.now())
         } catch (e) {}
+      })
+      .catch((err) => {
+        wx.showToast({ title: '行情拉取失败', icon: 'none' })
+        console.error(err)
       })
       .finally(() => wx.hideNavigationBarLoading())
   },

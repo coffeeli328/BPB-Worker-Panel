@@ -58,6 +58,8 @@ data class Overview(
     val todayFlows: List<EnrichedHolding>,
     val indexBreakdown: List<IndexBucket>,
     val topHoldings: List<EnrichedHolding>,
+    val holdings: List<EnrichedHolding> = emptyList(),
+    val todayMetricLabel: String = "相对昨收市值波动",
 )
 
 data class IndexBucket(

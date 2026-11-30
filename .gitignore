@@ -19,3 +19,4 @@ WangWangHoldingsAndroid/**/build/
 WangWangHoldingsAndroid/.gradle/
 WangWangHoldingsAndroid/dist/*.apk
 !/.gitignore
+WangWangHoldings/api/__pycache__/
