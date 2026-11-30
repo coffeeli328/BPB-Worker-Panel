@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="brand-line">
+    <view class="brand">份额走势<text class="accent">对比</text></view>
+    <view class="sub">国家队宽基持仓份额 vs 创业板指 / 沪深300（归一化）</view>
+  </view>
+
+  <view class="range-row">
+    <view
+      wx:for="{{ranges}}"
+      wx:key="id"
+      class="chip {{range === item.id ? 'on' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onRange"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="panel chart-panel">
+    <view class="legend-row">
+      <view class="leg" wx:for="{{legend}}" wx:key="key">
+        <view class="dot" style="background: {{item.color}};"></view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <trend-chart series="{{sliced}}" legend="{{legend}}" height="{{240}}" />
+  </view>
+
+  <view class="section">
+    <view class="section-title">区间表现</view>
+    <view class="panel">
+      <block wx:for="{{stats}}" wx:key="key">
+        <view class="stat-row">
+          <view class="left">
+            <view class="dot" style="background: {{item.color}};"></view>
+            <text>{{item.name}}</text>
+          </view>
+          <view class="num {{item.cls}}">{{item.changeText}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">怎么读这张图</view>
+    <view class="panel tips">
+      <view class="tip">· 国家队曲线上升 = 宽基 ETF 持仓份额合计增加（加仓/申购占优）</view>
+      <view class="tip">· 创业板指/沪深300 为价格指数，便于对照相对强弱</view>
+      <view class="tip">· 日频份额变动来自市场观察层，季报/年报才有具名确认</view>
+    </view>
+  </view>
+
+  <view class="disclaimer">{{meta.disclaimer}}</view>
+</view>

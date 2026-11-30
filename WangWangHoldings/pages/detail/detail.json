@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "标的详情",
+  "usingComponents": {
+    "trend-chart": "/components/trend-chart/trend-chart"
+  }
+}

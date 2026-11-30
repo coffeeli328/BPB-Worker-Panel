@@ -1,0 +1,66 @@
+<view class="page" wx:if="{{holding}}">
+  <view class="head">
+    <view class="name">{{holding.name}}</view>
+    <view class="meta">
+      <text class="tag">{{holding.entityShort}}</text>
+      <text class="code">{{holding.code}}</text>
+      <text class="idx">跟踪 {{holding.index}}</text>
+    </view>
+  </view>
+
+  <view class="panel hero-stats">
+    <view class="big">
+      <view class="label">持仓市值</view>
+      <view class="val num">{{holding.mvText}}<text class="unit">亿</text></view>
+    </view>
+    <view class="side">
+      <view class="s">
+        <view class="label">浮盈亏</view>
+        <view class="val num {{holding.pnlClass}}">{{holding.pnlText}}亿</view>
+      </view>
+      <view class="s">
+        <view class="label">收益率</view>
+        <view class="val num {{holding.pnlClass}}">{{holding.pnlPctText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">今日变动</view>
+    <view class="panel metrics">
+      <view class="m">
+        <view class="mlabel">份额</view>
+        <view class="mval num {{holding.todayClass}}">{{holding.todaySharesText}}亿份</view>
+      </view>
+      <view class="m">
+        <view class="mlabel">金额</view>
+        <view class="mval num {{holding.todayClass}}">{{holding.todayValueText}}亿</view>
+      </view>
+      <view class="m">
+        <view class="mlabel">占基金</view>
+        <view class="mval num">{{holding.pctOfFund}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">份额走势</view>
+    <view class="panel">
+      <trend-chart series="{{chartSeries}}" legend="{{chartLegend}}" height="{{200}}" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">持仓快照</view>
+    <view class="panel snap">
+      <view class="row"><text>持有份额</text><text class="num">{{holding.sharesText}}</text></view>
+      <view class="row"><text>估算成本</text><text class="num">{{holding.costText}}亿</text></view>
+      <view class="row"><text>所属主体</text><text>{{holding.entityName}}</text></view>
+      <view class="row"><text>数据口径</text><text class="muted small">年报具名 + 日频观察</text></view>
+    </view>
+  </view>
+</view>
+
+<view class="page empty" wx:else>
+  <text>未找到该标的</text>
+</view>

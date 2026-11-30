@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "走势对比",
+  "usingComponents": {
+    "trend-chart": "/components/trend-chart/trend-chart"
+  }
+}

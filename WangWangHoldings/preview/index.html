@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>汪汪队持仓跟踪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <div class="brand">汪汪队<span>持仓跟踪</span></div>
+      <div class="asof" id="asof"></div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab on" data-tab="overview">总览</button>
+      <button type="button" class="tab" data-tab="holdings">持仓</button>
+      <button type="button" class="tab" data-tab="compare">对比</button>
+    </nav>
+
+    <main id="view"></main>
+
+    <footer class="foot">
+      演示数据 · 年报具名持仓 + 日频 ETF 净申购观察层 · 非投资建议
+    </footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

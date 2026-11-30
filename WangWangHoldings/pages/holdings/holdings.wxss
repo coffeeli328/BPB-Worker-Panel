@@ -1,0 +1,92 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.chip {
+  padding: 10rpx 22rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1rpx solid var(--line);
+}
+
+.chip.on {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: rgba(62, 207, 191, 0.35);
+}
+
+.count {
+  margin-bottom: 16rpx;
+  font-size: 22rpx;
+}
+
+.hold-card {
+  margin-bottom: 16rpx;
+}
+
+.name {
+  font-size: 28rpx;
+  font-weight: 600;
+  max-width: 380rpx;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.code,
+.idx {
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.right {
+  text-align: right;
+}
+
+.mv {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.pnl {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.metrics {
+  display: flex;
+}
+
+.m {
+  flex: 1;
+}
+
+.mlabel {
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.mval {
+  font-size: 26rpx;
+  margin-top: 4rpx;
+  font-weight: 500;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 80rpx 0;
+}
+
+.muted {
+  color: var(--muted);
+}

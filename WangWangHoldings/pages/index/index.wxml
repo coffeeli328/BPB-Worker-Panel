@@ -1,0 +1,111 @@
+<view class="page">
+  <view class="hero">
+    <view class="brand">汪汪队<text class="accent">持仓跟踪</text></view>
+    <view class="sub">国家队 · 汇金 / 证金等宽基 ETF 观察 · 数据截至 {{meta.asOf}}</view>
+  </view>
+
+  <!-- 今日增减仓 -->
+  <view class="section">
+    <view class="section-title">
+      <text>今日增减仓</text>
+      <text class="hint">观察层 · 亿</text>
+    </view>
+    <view class="panel today-panel">
+      <view class="today-grid">
+        <view class="today-cell">
+          <view class="label">净变动</view>
+          <view class="value num {{summary.todayNetClass}}">{{summary.todayNetText}}</view>
+        </view>
+        <view class="today-cell">
+          <view class="label">增仓</view>
+          <view class="value num up">{{summary.todayBuyText}}</view>
+        </view>
+        <view class="today-cell">
+          <view class="label">减仓</view>
+          <view class="value num down">{{summary.todaySellText}}</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <block wx:for="{{todayFlows}}" wx:key="code">
+        <view class="flow-row" bindtap="goDetail" data-code="{{item.code}}">
+          <view class="flow-left">
+            <view class="flow-name">{{item.name}}</view>
+            <view class="flow-meta">
+              <text class="tag">{{item.entityShort}}</text>
+              <text class="code">{{item.code}}</text>
+            </view>
+          </view>
+          <view class="flow-right">
+            <view class="num {{item.changeClass}}">{{item.changeValueText}}亿</view>
+            <view class="muted">{{item.changeSharesText}}亿份</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 现金 & 浮盈亏 -->
+  <view class="section">
+    <view class="section-title">
+      <text>筹码与浮盈亏</text>
+      <text class="hint">情景估算</text>
+    </view>
+    <view class="stats-row">
+      <view class="panel stat-card cash-card">
+        <view class="label">剩余现金筹码</view>
+        <view class="value num gold">{{cash.remainingText}}<text class="unit">亿</text></view>
+        <view class="bar">
+          <view class="bar-fill" style="width: {{cash.usedPct}}%;"></view>
+        </view>
+        <view class="muted">已投放 {{cash.deployedText}} / 预算 {{cash.totalBudgetText}} 亿</view>
+      </view>
+      <view class="panel stat-card">
+        <view class="label">持仓浮盈亏</view>
+        <view class="value num {{summary.totalPnlClass}}">{{summary.totalPnlText}}<text class="unit">亿</text></view>
+        <view class="pnl-pct num {{summary.totalPnlClass}}">{{summary.totalPnlPctText}}</view>
+        <view class="muted">总市值 {{summary.totalMVText}} 亿 · {{summary.holdingCount}} 只</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 迷你对比 -->
+  <view class="section">
+    <view class="section-title">
+      <text>份额 vs 指数</text>
+      <text class="hint" bindtap="goCompare">查看全部 ›</text>
+    </view>
+    <view class="panel">
+      <view class="legend-row">
+        <view class="leg" wx:for="{{legend}}" wx:key="key">
+          <view class="dot" style="background: {{item.color}};"></view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+      <trend-chart series="{{series}}" legend="{{legend}}" height="{{180}}" />
+      <view class="muted chart-note">归一化起点=100，国家队为宽基持仓份额合计走势</view>
+    </view>
+  </view>
+
+  <!-- 指数结构 -->
+  <view class="section">
+    <view class="section-title">
+      <text>按跟踪指数</text>
+    </view>
+    <view class="panel">
+      <block wx:for="{{indexBreakdown}}" wx:key="index">
+        <view class="idx-row">
+          <view class="idx-name">{{item.index}}</view>
+          <view class="idx-bar-wrap">
+            <view class="idx-bar" style="width: {{item.weight}}%;"></view>
+          </view>
+          <view class="idx-nums">
+            <text class="num">{{item.mvText}}亿</text>
+            <text class="num {{item.todayClass}}">{{item.todayText}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="disclaimer">{{meta.disclaimer}}</view>
+</view>
