@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "汪汪队持仓跟踪",
+  "usingComponents": {
+    "trend-chart": "/components/trend-chart/trend-chart"
+  },
+  "enablePullDownRefresh": true
+}

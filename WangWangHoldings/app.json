@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/holdings/holdings",
+    "pages/compare/compare",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0A1628",
+    "navigationBarTitleText": "汪汪队持仓跟踪",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#07101C",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7A8BA3",
+    "selectedColor": "#3ECFBF",
+    "backgroundColor": "#0A1628",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "总览",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/holdings/holdings",
+        "text": "持仓",
+        "iconPath": "assets/tab-hold.png",
+        "selectedIconPath": "assets/tab-hold-active.png"
+      },
+      {
+        "pagePath": "pages/compare/compare",
+        "text": "对比",
+        "iconPath": "assets/tab-chart.png",
+        "selectedIconPath": "assets/tab-chart-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

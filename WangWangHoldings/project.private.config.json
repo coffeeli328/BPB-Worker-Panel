@@ -1,0 +1,7 @@
+{
+  "description": "本地私有配置，可按需修改 AppID",
+  "projectname": "汪汪队持仓跟踪",
+  "setting": {
+    "compileHotReLoad": true
+  }
+}

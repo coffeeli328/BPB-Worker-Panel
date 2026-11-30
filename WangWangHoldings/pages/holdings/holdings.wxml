@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="filters">
+    <view
+      class="chip {{filter === 'all' ? 'on' : ''}}"
+      data-id="all"
+      bindtap="onFilter"
+    >全部</view>
+    <view
+      class="chip {{filter === 'huijin_group' ? 'on' : ''}}"
+      data-id="huijin_group"
+      bindtap="onFilter"
+    >汇金系</view>
+    <view
+      wx:for="{{entities}}"
+      wx:key="id"
+      wx:if="{{item.id !== 'huijin' && item.id !== 'huijin_am'}}"
+      class="chip {{filter === item.id ? 'on' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onFilter"
+    >{{item.short}}</view>
+  </view>
+
+  <view class="count muted">共 {{list.length}} 只 · 市值合计 {{totalMvText}}</view>
+
+  <block wx:for="{{list}}" wx:key="code">
+    <view class="panel hold-card" bindtap="goDetail" data-code="{{item.code}}">
+      <view class="row-between">
+        <view>
+          <view class="name">{{item.name}}</view>
+          <view class="meta">
+            <text class="tag" style="color: {{item.entityColor}}; background: {{item.entityColor}}22;">{{item.entityShort}}</text>
+            <text class="code">{{item.code}}</text>
+            <text class="idx">{{item.index}}</text>
+          </view>
+        </view>
+        <view class="right">
+          <view class="mv num">{{item.mvText}}</view>
+          <view class="pnl num {{item.pnlClass}}">{{item.pnlText}} · {{item.pnlPctText}}</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="metrics">
+        <view class="m">
+          <view class="mlabel">持仓份额</view>
+          <view class="mval num">{{item.sharesText}}</view>
+        </view>
+        <view class="m">
+          <view class="mlabel">占基金</view>
+          <view class="mval num">{{item.pctOfFund}}%</view>
+        </view>
+        <view class="m">
+          <view class="mlabel">今日</view>
+          <view class="mval num {{item.todayClass}}">{{item.todayValueText}}亿</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{!list.length}}">该主体暂无演示持仓数据</view>
+</view>

@@ -1,0 +1,6 @@
+<canvas
+  type="2d"
+  id="trend"
+  class="canvas"
+  style="width: {{width}}px; height: {{height}}px;"
+></canvas>

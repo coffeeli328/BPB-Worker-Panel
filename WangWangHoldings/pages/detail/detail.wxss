@@ -1,0 +1,110 @@
+.head {
+  margin-bottom: 24rpx;
+}
+
+.name {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.code,
+.idx {
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 24rpx;
+  align-items: stretch;
+}
+
+.big {
+  flex: 1.2;
+}
+
+.big .label,
+.s .label {
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.big .val {
+  font-size: 48rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+}
+
+.big .unit {
+  font-size: 24rpx;
+  margin-left: 4rpx;
+  opacity: 0.75;
+}
+
+.side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.s .val {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.metrics {
+  display: flex;
+}
+
+.m {
+  flex: 1;
+}
+
+.mlabel {
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.mval {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 6rpx;
+}
+
+.snap .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 26rpx;
+}
+
+.snap .row:last-child {
+  border-bottom: none;
+}
+
+.small {
+  font-size: 22rpx;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: var(--muted);
+}
