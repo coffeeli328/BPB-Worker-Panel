@@ -16,6 +16,15 @@ type Me = {
   simulated?: boolean;
 };
 
+type TokenInfo = {
+  id: string;
+  label: string;
+  token_prefix: string;
+  created_at: string | null;
+  last_used_at: string | null;
+  revoked: boolean;
+};
+
 const COLORS = ["#1f6f8b", "#c45c26", "#2a9d8f", "#6b4f3a", "#3d5a80"];
 
 function formatWhen(iso: string | null): string {
@@ -44,6 +53,9 @@ export default function FindTrailApp() {
   const [pointNote, setPointNote] = useState("");
   const [recordedAt, setRecordedAt] = useState("");
   const [clickArmed, setClickArmed] = useState(true);
+  const [tokens, setTokens] = useState<TokenInfo[]>([]);
+  const [freshToken, setFreshToken] = useState<string | null>(null);
+  const [showAuto, setShowAuto] = useState(false);
 
   const selected = devices.find((d) => d.id === selectedId) ?? null;
 
@@ -74,6 +86,13 @@ export default function FindTrailApp() {
     setActivePointId(data.device.points.at(-1)?.id ?? null);
   }
 
+  async function refreshTokens() {
+    const res = await fetch("/api/tokens", { cache: "no-store" });
+    if (!res.ok) throw new Error("无法读取自动上报令牌");
+    const data = (await res.json()) as { tokens: TokenInfo[] };
+    setTokens(data.tokens.filter((t) => !t.revoked));
+  }
+
   useEffect(() => {
     startTransition(async () => {
       try {
@@ -83,6 +102,7 @@ export default function FindTrailApp() {
 
         const id = await refreshDevices();
         await loadDevice(id);
+        await refreshTokens();
       } catch (err) {
         setError(err instanceof Error ? err.message : "加载失败");
       }
@@ -200,6 +220,33 @@ export default function FindTrailApp() {
     await loadDevice(selectedId);
   }
 
+  async function createToken() {
+    setError(null);
+    setFreshToken(null);
+    const res = await fetch("/api/tokens", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ label: "自动上报" }),
+    });
+    if (!res.ok) {
+      setError(res.status === 400 ? "令牌数量已达上限，先吊销旧的" : "生成令牌失败");
+      return;
+    }
+    const data = (await res.json()) as { token: string };
+    setFreshToken(data.token);
+    await refreshTokens();
+  }
+
+  async function revokeToken(id: string) {
+    const res = await fetch(`/api/tokens/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      setError("吊销失败");
+      return;
+    }
+    if (freshToken) setFreshToken(null);
+    await refreshTokens();
+  }
+
   return (
     <div className="app-shell">
       <div className="map-plane" aria-hidden={false}>
@@ -254,6 +301,13 @@ export default function FindTrailApp() {
             <button type="button" className="btn btn-primary" onClick={() => setShowAdd(true)}>
               添加设备
             </button>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setShowAuto((v) => !v)}
+            >
+              {showAuto ? "收起自动记录" : "自动记录"}
+            </button>
             {devices.length === 0 ? (
               <button type="button" className="btn btn-ghost" onClick={() => void seedSample()}>
                 加载示例轨迹
@@ -261,6 +315,60 @@ export default function FindTrailApp() {
             ) : null}
           </div>
         </div>
+
+        {showAuto ? (
+          <section className="auto-block">
+            <div className="section-head">
+              <h2>自动记录</h2>
+            </div>
+            <p className="help">
+              网页无法直接读取 Apple「查找」。做法是：在你的 Mac
+              上跑定时脚本，把读到的位置推送到这里。应用侧已支持自动接收、去重与限流。
+            </p>
+            <div className="row">
+              <button type="button" className="btn btn-primary" onClick={() => void createToken()}>
+                生成上报令牌
+              </button>
+            </div>
+            {freshToken ? (
+              <div className="token-box">
+                <p>令牌只显示一次，请立刻复制：</p>
+                <code>{freshToken}</code>
+              </div>
+            ) : null}
+            {tokens.length > 0 ? (
+              <ul className="token-list">
+                {tokens.map((token) => (
+                  <li key={token.id}>
+                    <span>
+                      <strong>{token.label}</strong>
+                      <small>
+                        {token.token_prefix}… · 最近使用 {formatWhen(token.last_used_at)}
+                      </small>
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-danger-ghost"
+                      onClick={() => void revokeToken(token.id)}
+                    >
+                      吊销
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="empty">还没有令牌。</p>
+            )}
+            <pre className="code-sample">{`FIND_TRAIL_URL=https://你的应用地址 \\
+FIND_TRAIL_TOKEN=ft_你的令牌 \\
+DEVICE_NAME='${selected?.name || "爸爸的 iPhone"}' \\
+node helpers/auto-report.mjs --watch ./location.json --every 120`}</pre>
+            <p className="help">
+              把「查找」导出的最新坐标写进 location.json，脚本会定时上报。仓库里有
+              helpers/auto-report.mjs。
+            </p>
+          </section>
+        ) : null}
 
         {showAdd ? (
           <form className="form-block" onSubmit={(e) => void createDevice(e)}>
@@ -396,7 +504,11 @@ export default function FindTrailApp() {
                               <small>
                                 {point.lat.toFixed(5)}, {point.lng.toFixed(5)}
                                 {point.note ? ` · ${point.note}` : ""}
-                                {point.source === "sample" ? " · 示例" : ""}
+                                {point.source === "sample"
+                                  ? " · 示例"
+                                  : point.source === "auto"
+                                    ? " · 自动"
+                                    : ""}
                               </small>
                             </span>
                           </button>

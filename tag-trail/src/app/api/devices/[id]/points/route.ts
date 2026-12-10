@@ -49,7 +49,8 @@ function normalizePoint(raw: {
     raw.source === "map" ||
     raw.source === "paste" ||
     raw.source === "import" ||
-    raw.source === "sample"
+    raw.source === "sample" ||
+    raw.source === "auto"
       ? raw.source
       : "manual";
 
