@@ -18,4 +18,10 @@ WangWangHoldingsAndroid/local.properties
 WangWangHoldingsAndroid/**/build/
 WangWangHoldingsAndroid/.gradle/
 WangWangHoldingsAndroid/dist/*.apk
+!tag-trail/
+!tag-trail/**
+tag-trail/node_modules/
+tag-trail/.next/
+tag-trail/.pglite/
+tag-trail/out/
 !/.gitignore
